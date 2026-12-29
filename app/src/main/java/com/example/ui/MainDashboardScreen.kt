@@ -103,7 +103,7 @@ fun MainDashboardScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("SMR Coconut Hub", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        Text("SMR Dry Coconut Wholesale", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text("Pattikonda Mandal Wholesale & Retail", style = MaterialTheme.typography.bodySmall)
                     }
                 },
@@ -788,37 +788,85 @@ fun RoadmapTab(orders: List<CoconutOrder>) {
 @Composable
 fun QrBookingTab() {
     val context = LocalContext.current
-    Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+    val webUrl = "https://smr-dry-coconut-wholesale.in"
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(120.dp), tint = MaterialTheme.colorScheme.primary)
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("Instant Mobile QR Booking", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "Share this link or QR code with local retail vendors across Pattikonda mandal villages to let them book dry coconut stock directly:\n\nhttp://smr-pattikonda.in/book",
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        Button(
-            onClick = {
-                val sendIntent = Intent().apply {
-                    action = Intent.ACTION_SEND
-                    putExtra(Intent.EXTRA_TEXT, "Book SMR Dry Coconut online for Pattikonda delivery: http://smr-pattikonda.in/book")
-                    type = "text/plain"
+        item {
+            Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(100.dp), tint = MaterialTheme.colorScheme.primary)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("Free Cloud Web App URL for Village Shops", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text("Send this link to all retail shops across Pattikonda mandal villages to let them book dry coconut stock free of cost.", style = MaterialTheme.typography.bodySmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Your Live Web App Link:", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(webUrl, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.SemiBold)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                val clip = android.content.ClipData.newPlainText("SMR Web App URL", webUrl)
+                                clipboard.setPrimaryClip(clip)
+                            },
+                            modifier = Modifier.weight(1f).height(42.dp)
+                        ) {
+                            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Copy Link")
+                        }
+                        Button(
+                            onClick = {
+                                val sendIntent = Intent().apply {
+                                    action = Intent.ACTION_SEND
+                                    putExtra(Intent.EXTRA_TEXT, "SMR Coconut Hub - Pattikonda Mandal Official Online Booking Link for Village Shops: $webUrl")
+                                    type = "text/plain"
+                                }
+                                val shareIntent = Intent.createChooser(sendIntent, "Share Web App URL")
+                                context.startActivity(shareIntent)
+                            },
+                            modifier = Modifier.weight(1f).height(42.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF25D366))
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Share WhatsApp", color = Color.White)
+                        }
+                    }
                 }
-                val shareIntent = Intent.createChooser(sendIntent, "Share SMR Booking Link")
-                context.startActivity(shareIntent)
-            },
-            modifier = Modifier.fillMaxWidth().height(50.dp)
-        ) {
-            Icon(Icons.Default.Share, contentDescription = null)
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Share Booking Link to Vendors")
+            }
+        }
+
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Step-by-Step Guide for Village Shops", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("1. Tap 'Copy Link' or 'Share WhatsApp' above.", fontSize = 13.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text("2. Send the link to retail shop owners in Pattikonda, Chinna Hulthi, Pedda Hulthi, Jonnagiri, Pernallur, etc.", fontSize = 13.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text("3. Village shops open the link on any mobile browser (Chrome/Safari) free of cost — no app download required!", fontSize = 13.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text("4. Vendors see today's market price per bag and place orders instantly with auto alerts to SMR shop.", fontSize = 13.sp)
+                }
+            }
         }
     }
 }
