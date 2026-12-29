@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "Order": {
+      "path": "orders/{orderId}",
+      "schema": {
+        "orderId": "string",
+        "shopName": "string",
+        "villageName": "string",
+        "ownerName": "string",
+        "contactNumber": "string",
+        "bagCount": "number",
+        "coconutCount": "number",
+        "deliveryAddress": "string",
+        "status": "string",
+        "createdAt": "timestamp",
+        "userId": "string"
+      }
+    }
+  }
+}

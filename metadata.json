@@ -1,0 +1,7 @@
+{
+  "name": "SMR Coconut Hub",
+  "description": "Dry Coconut Wholesale & Retail Order Management for Pattikonda Mandal Villages",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
